@@ -4,10 +4,11 @@ import { TaskList } from './task-list/task-list';
 import { SignalDemo } from './signal-demo/signal-demo';
 import { Shop } from './shop/shop';
 import { Cart } from './cart/cart';
+import { SignupForm } from './signup-form/signup-form';
 import { CartService } from './services/cart.service';
 
 @Component({
-  imports: [Header, TaskList, SignalDemo, Shop, Cart],
+  imports: [Header, TaskList, SignalDemo, Shop, Cart, SignupForm],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -15,5 +16,5 @@ import { CartService } from './services/cart.service';
 export class App {
   protected readonly title = signal('my-project');
   cart = inject(CartService);
-  page = signal<'tasks' | 'shop' | 'cart' | 'demo'>('tasks');
+  page = signal<'tasks' | 'shop' | 'cart' | 'form' | 'demo'>('tasks');
 }

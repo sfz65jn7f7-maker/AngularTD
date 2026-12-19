@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>Formulaire : two-way binding</h2>
+
+  <section class="card">
+    <div class="group">
+      <label class="label">Email</label>
+      <input class="field" type="email" [(ngModel)]="email" placeholder="exemple@mail.com" />
+    </div>
+
+    <div class="group">
+      <app-name-field [(value)]="name" />
+    </div>
+
+    <div class="row">
+      <button class="btn btn-primary" (click)="submit()">Envoyer</button>
+      <button class="btn btn-secondary" (click)="reset()">Effacer</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Valeurs en direct</h3>
+    <p>Email : <strong>{{ email() }}</strong></p>
+    <p>Nom : <strong>{{ name() }}</strong></p>
+
+    @if (sent()) {
+      <p class="success">Formulaire envoyé : {{ name() }} ({{ email() }})</p>
+    }
+  </section>
+</div>
